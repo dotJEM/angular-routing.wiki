@@ -5,11 +5,11 @@ Just to mirror that, the `$routeProvider` can turn on a case insensitive mode us
 ```javascript
 angular.module('phonecat', []).
   config(['$routeProvider', function($routeProvider) {
-  $routeProvider.
-      when('/phones', {templateUrl: 'partials/phone-list.html',   controller: PhoneListCtrl}).
-      when('/phones/:phoneId', {templateUrl: 'partials/phone-detail.html', controller: PhoneDetailCtrl}).
-      otherwise({redirectTo: '/phones'}).
-      ignoreCase();
+  $routeProvider
+      .when('/phones', {templateUrl: 'partials/phone-list.html',   controller: PhoneListCtrl})
+      .when('/phones/:phoneId', {templateUrl: 'partials/phone-detail.html', controller: PhoneDetailCtrl})
+      .otherwise({redirectTo: '/phones'})
+      .ignoreCase();
 }]);
 ```
 
