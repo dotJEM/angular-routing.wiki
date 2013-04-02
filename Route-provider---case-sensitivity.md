@@ -16,3 +16,5 @@ angular.module('phonecat', []).
 A `matchCase` method also exist, this is the default state for the `$routeProvider` and should not be needed, but if you wish to state explicitly that you want the routes to be case-sensitive it can be used to indicate that.
 
 `ignoreCase` and `matchCase` are global and can't be turned on for some routes and not others.
+
+It's unnecessary to turn on even for web-servers that ignore case, but if your really use to them you might write links around your application with random casing like: `/Articles` vs. `/articles`... and this idiot profs that somewhat. 
