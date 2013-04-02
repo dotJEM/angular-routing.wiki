@@ -5,10 +5,10 @@ Here is a very basic example of configuring routes.
 ```javascript
 angular.module('phonecat', []).
   config(['$routeProvider', function($routeProvider) {
-  $routeProvider.
-      when('/phones', { /*.. Parameters for the route ..*/ }).
-      when('/phones/:phoneId', { /*.. Parameters for the route ..*/ }).
-      otherwise( { redirectTo: '/phones' } );
+  $routeProvider
+      .when('/phones', { /*.. Parameters for the route ..*/ })
+      .when('/phones/:phoneId', { /*.. Parameters for the route ..*/ })
+      .otherwise( { redirectTo: '/phones' } );
 }]);
 ```
 
@@ -20,10 +20,10 @@ Using this with the `$stateProvider` simply configure each route with the approp
 ```javascript
 angular.module('phonecat', []).
   config(['$routeProvider', function($routeProvider) {
-  $routeProvider.
-      when('/phones', { state: 'phones' }).
-      when('/phones/:phoneId', { state: 'phones.detail' }).
-      otherwise( { redirectTo: '/phones' } );
+  $routeProvider
+      .when('/phones', { state: 'phones' })
+      .when('/phones/:phoneId', { state: 'phones.detail' })
+      .otherwise( { redirectTo: '/phones' } );
 }]);
 ```
 
@@ -35,9 +35,9 @@ Using this with the Legacy module, the old way of configuring templates and cont
 ```javascript
 angular.module('phonecat', []).
   config(['$routeProvider', function($routeProvider) {
-  $routeProvider.
-      when('/phones', {templateUrl: 'partials/phone-list.html', controller: PhoneListCtrl}).
-      when('/phones/:phoneId', {templateUrl: 'partials/phone-detail.html', controller: PhoneDetailCtrl}).
-      otherwise({redirectTo: '/phones'});
+  $routeProvider
+      .when('/phones', {templateUrl: 'partials/phone-list.html', controller: PhoneListCtrl})
+      .when('/phones/:phoneId', {templateUrl: 'partials/phone-detail.html', controller: PhoneDetailCtrl})
+      .otherwise({redirectTo: '/phones'});
 }]);
 ```
