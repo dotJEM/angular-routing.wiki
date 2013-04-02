@@ -96,8 +96,8 @@ It is also possible to create your own converters. To do this, use the `convert`
 angular.module('phonecat', []).
   config(['$routeProvider', function($routeProvider) {
   $routeProvider.
-      .convert('num', () => {
-              return (param) => {
+      .convert('num', function() {
+              return function(param) {
                   var accepts = !isNaN(param);
                   return {
                       accept: accepts,
@@ -105,7 +105,7 @@ angular.module('phonecat', []).
                   };
               }
           });
-      .convert('regex', (arg) => {
+      .convert('regex', function(arg) {
               var exp,
                   flags = '',
                   regex;
@@ -122,7 +122,7 @@ angular.module('phonecat', []).
               }
 
               regex = new RegExp(exp, flags);
-              return (param) => {
+              return function(param) {
                   var accepts = regex.test(param);
                   return {
                       accept: accepts,
@@ -130,7 +130,7 @@ angular.module('phonecat', []).
                   };
               }
           });
-      .convert('', () => { return (param) => { return true; }; });
+      .convert('', function() { return function(param) { return true; }; });
 }]);
 ```
 
