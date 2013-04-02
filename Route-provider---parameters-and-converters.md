@@ -69,7 +69,7 @@ angular.module('phonecat', []).
               } else if (isString(arg) && arg.length > 0) {
                   exp = arg;
               } else {
-                  throw new Error("The Regular-expression converter was not initialized with a valid object.");
+                  throw new Error("...");
               }
 
               regex = new RegExp(exp, flags);
@@ -85,3 +85,31 @@ angular.module('phonecat', []).
 }]);
 ```
 
+In order to understand what is going on here, lets take a closer look at the above.
+
+#### Interface 
+
+The convert function takes two parameters, the name of the converter and a function. The name is what is used in the route, so when we use `{num:paramName}` it refers the the converter registered as `num` in the above. The function is a factory function which is used to create an actual converter for each route parameter that uses it.
+
+#### Factory Function
+
+The factory function can optionally take a parameters, this will either be a string or a object that can be provided in a JSON format like so: `{ "stringProperty" : "string value", "numberProperty": 10 }`.
+
+_Note: It uses the `angular.fromJSON` function, if it can't be converted as JSON it passes it on as a string instead._
+
+The factory function then returns the actual converter, which is a function that takes the parameter value as an argument.
+
+#### Converter Function
+
+The converter can either return a boolean, where true indicates that it accepts the parameter or false that it rejects it.
+
+It can also return an object like both the `num` and `regex` converter does:
+
+```javascript
+return {
+    accept: accepts,
+    value: accepts ? Number(param) : 0
+};
+```
+
+This can be used to convert the parameter from a string to an object, in the above case we convert it to another primitive type, a Number.
