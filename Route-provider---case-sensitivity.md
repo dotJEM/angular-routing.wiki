@@ -3,7 +3,7 @@ Some web servers will ignore caseing, so that `http://dotjem.github.com/angular-
 Just to mirror that, the `$routeProvider` can turn on a case insensitive mode using the `ignoreCase` function.
 
 ```javascript
-angular.module('phonecat', []).
+angular.module('phonecat', ['ui.routing']).
   config(['$routeProvider', function($routeProvider) {
   $routeProvider
       .when('/phones', {templateUrl: 'partials/phone-list.html',   controller: PhoneListCtrl})
