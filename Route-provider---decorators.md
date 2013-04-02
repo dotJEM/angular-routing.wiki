@@ -8,7 +8,9 @@ Since decorators is properly a really rare scenario, they are not covered in det
 angular.module('ui.routing.legacy', ['ui.routing', 'ng']).config([
     '$routeProvider',
     function ($routeProvider) {
-        $routeProvider.decorate('templateDecorator', ['$q', '$injector', '$templateCache', '$http', function ($q, $injector, $templateCache, $http) {
+        $routeProvider.decorate('templateDecorator',
+            ['$q', '$injector', '$templateCache', '$http',
+    function ($q,   $injector,   $templateCache,   $http) {
             var next = this,
                 values = [],
                 keys = [],
@@ -16,7 +18,9 @@ angular.module('ui.routing.legacy', ['ui.routing', 'ng']).config([
 
             angular.forEach(next.resolve || {}, function (value, key) {
                 keys.push(key);
-                values.push(angular.isString(value) ? $injector.get(value) : $injector.invoke(value));
+                values.push(angular.isString(value) ?
+                    $injector.get(value) :
+                    $injector.invoke(value));
             });
             if (angular.isDefined(template = next.template)) {
                 if (angular.isFunction(template)) {
