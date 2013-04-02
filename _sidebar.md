@@ -1,7 +1,7 @@
 [[Home]]
 
 * [[Route Provider]]
- * [[Route Provider - Basic Configuration]]
+ * [Basic Configuration][[Route Provider - Basic Configuration]]
  * [[Route Provider - Parameters and Converters]]
  * [[Route Provider - Decorators]]
  * [[Route Provider - Case Sensitivity]]
