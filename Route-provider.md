@@ -6,7 +6,7 @@ In it's basics the configuration of the '$routeProvider' is done in the exact sa
 
 Here is a very basic example of configuring routes.
 
-´´´javascript
+```javascript
 angular.module('phonecat', []).
   config(['$routeProvider', function($routeProvider) {
   $routeProvider.
@@ -14,7 +14,7 @@ angular.module('phonecat', []).
       when('/phones/:phoneId', { /*.. Parameters for the route ..*/ }).
       otherwise( { redirectTo: '/phones' } );
 }]);
-´´´
+```
 
 And when the URL matches any of the above routes a `$routeChangeSuccess` event is raised, just like before.
 
@@ -29,4 +29,3 @@ And when the URL matches any of the above routes a `$routeChangeSuccess` event i
 # A Word on Trailing Slashes
 
 # Legacy Support
-
