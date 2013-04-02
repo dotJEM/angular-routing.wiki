@@ -3,7 +3,7 @@ In it's basics the configuration of the '$routeProvider' is done in the exact sa
 Here is a very basic example of configuring routes.
 
 ```javascript
-angular.module('phonecat', []).
+angular.module('phonecat', ['ui.routing']).
   config(['$routeProvider', function($routeProvider) {
   $routeProvider
       .when('/phones', { /*.. Parameters for the route ..*/ })
@@ -18,7 +18,7 @@ And when the URL matches any of the above routes a `$routeChangeSuccess` event i
 Using this with the `$stateProvider` simply configure each route with the appropriate state to activate.
 
 ```javascript
-angular.module('phonecat', []).
+angular.module('phonecat', ['ui.routing']).
   config(['$routeProvider', function($routeProvider) {
   $routeProvider
       .when('/phones', { state: 'phones' })
@@ -33,7 +33,7 @@ When using the `$stateProvider` there is an easier way to bind routes to states,
 Using this with the Legacy module, the old way of configuring templates and controllers become possible, and this will work with the `ng-view` directive. Where as the `$viewProvider` uses the new `ui-view` directive instead. 
 
 ```javascript
-angular.module('phonecat', []).
+angular.module('phonecat', ['ui.routing', 'ui.routing.legacy']).
   config(['$routeProvider', function($routeProvider) {
   $routeProvider
       .when('/phones', {templateUrl: 'partials/phone-list.html', controller: PhoneListCtrl})
