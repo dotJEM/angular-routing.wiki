@@ -5,7 +5,7 @@ Parameter support has been extended so they now support what is called converter
 
 In order to use these new features, a new syntax for parameters has to be used, this means that we use curly brackets (`{}`) for parameters that uses anything else than the standard converter, for regular parameters the colon syntax still works (`:`).
 
-### Number Converter
+## Number Converter
 
 In the example above, we might want the `phoneId` only to match numbers. In order to do so we can use the new syntax with a converter instead.
 
@@ -23,7 +23,7 @@ Here we state that the `phoneId` should be converted using the `num` converter, 
 
 Now if we go to `/phones/fubar` we won't match the route and get redirected to `phones`
 
-### Regular Expression Converter
+## Regular Expression Converter
 
 Another pre-registered converter is the `regex` converter, which is short for Regular Expression, since this converter needs a regular expression to match the parameter against, we have to provide that as a parameter to the converter as demonstrated below:
 
@@ -39,7 +39,7 @@ angular.module('phonecat', []).
 
 Here we say that the `phoneId` must match the regular expression `^ph-[0-9]*$` in order to activate the route. An alternative to the above is to use: `{regex( { "exp" : "^ph-[0-9]*$", "flags": "i" } ):phoneId}` which allows us to provide flags for the regular expression as well, and in this case make it case-insensitive
 
-### Custom Converters
+## Custom Converters
 
 It is also possible to create your own converters. To do this, use the `convert` function on the `$routeProvider`. Bellow is shown how the to pre-registered converters are added. 
 
@@ -84,3 +84,4 @@ angular.module('phonecat', []).
       .convert('', function() { return function(param) { return true; }; });
 }]);
 ```
+
