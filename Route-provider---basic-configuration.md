@@ -14,7 +14,7 @@ angular.module('phonecat', []).
 
 And when the URL matches any of the above routes a `$routeChangeSuccess` event is raised, just like before. Beyond that this very basic example doesn't do much more.
 
-### With States
+## With States
 Using this with the `$stateProvider` simply configure each route with the appropriate state to activate.
 
 ```javascript
@@ -29,7 +29,7 @@ angular.module('phonecat', []).
 
 When using the `$stateProvider` there is an easier way to bind routes to states, but this is covered under the [[State Provider]].
 
-### With Legacy
+## With Legacy
 Using this with the Legacy module, the old way of configuring templates and controllers become possible, and this will work with the `ng-view` directive. Where as the `$viewProvider` uses the new `ui-view` directive instead. 
 
 ```javascript
