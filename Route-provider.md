@@ -8,13 +8,3 @@ Below is a list of topics covering parts of the Route Provider in detail.
  * [[Case Sensitivity|Route Provider - Case Sensitivity]]
  * [[A Word on Trailing Slashes|Route Provider - A Word on Trailing Slashes]]
  * [[Legacy Support|Route Provider - Legacy Support]]
-
-# Decorators
-
-
-
-# Case Sensitivity
-
-# A Word on Trailing Slashes
-
-# Legacy Support
