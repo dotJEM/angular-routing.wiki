@@ -12,10 +12,10 @@ In the example above, we might want the `phoneId` only to match numbers. In orde
 ```javascript
 angular.module('phonecat', []).
   config(['$routeProvider', function($routeProvider) {
-  $routeProvider.
-      when('/phones', { state: 'phones' }).
-      when('/phones/{num:phoneId}', { state: 'phones.detail' }).
-      otherwise( { redirectTo: '/phones' } );
+  $routeProvider
+      .when('/phones', { state: 'phones' })
+      .when('/phones/{num:phoneId}', { state: 'phones.detail' })
+      .otherwise( { redirectTo: '/phones' } );
 }]);
 ```
 
@@ -30,10 +30,10 @@ Another pre-registered converter is the `regex` converter, which is short for Re
 ```javascript
 angular.module('phonecat', []).
   config(['$routeProvider', function($routeProvider) {
-  $routeProvider.
-      when('/phones', { state: 'phones' }).
-      when('/phones/{regex(^ph-[0-9]*$):phoneId}', { state: 'phones.detail' }).
-      otherwise( { redirectTo: '/phones' } );
+  $routeProvider
+      .when('/phones', { state: 'phones' })
+      .when('/phones/{regex(^ph-[0-9]*$):phoneId}', { state: 'phones.detail' })
+      .otherwise( { redirectTo: '/phones' } );
 }]);
 ```
 
