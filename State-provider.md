@@ -8,6 +8,6 @@ Below is a list of topics covering parts of the State Provider in detail.
 
 * [[Basic Configuration|State Provider - Basic Configuration]]
 * [[Hierarchy Configuration|State Provider - Hierarchy Configuration]]
-* [[Parameters and Converters|State Provider - Views]]
+* [[Views|State Provider - Views]]
 * [[Routes|State Provider - Routes]]
 * [[Transitions|State Provider - Transitions]]
