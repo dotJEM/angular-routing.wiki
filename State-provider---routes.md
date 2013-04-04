@@ -25,7 +25,7 @@ angular.module('phonecat', ['ui.routing']).
       .state('phones.category', { route: '/:category' })
       .state('phones.detail', { route: '/:id', reloadOnSearch: false })
 }]);
-``` 
+```
 
 The above will be the same as configuring the `$routeProvider` as in the following example:
 
