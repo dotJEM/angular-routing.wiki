@@ -64,3 +64,34 @@ angular.module('phonecat', ['ui.routing']).
 ```
 
 This also helps you force the template provider to treat `/some/string/that/looks/like/an/url` as a pure html template. Where the automatic detection of what the `template` property was, would fail.
+
+## Views and the View Service
+
+Defining views on a state is equivalent to calling the `$view` service.
+
+Whenever a state opdate is triggered, the state machine checks all states from the root and down to the targeted state, for all non-changed states, down to the target, the `$view.setIfAbsent` function on the `$view` service is called, this ensures that if they view was removed it is reset.
+
+For all states that have changed down to the target, the  `$view.setOrUpdate` function is called. This will overwrite the view if it is currently defined.
+
+All this is done in a transaction, so no changes take effect until all view changes has been determined, this ensure that if a parent state sets the view `main` and a child state overwrites it, we don't begin to render and then re-render when the child state overwrites.
+
+Since it is done this way, it allows you to do additional view changes from transition handlers, like so:
+
+```javascript
+angular.module('phonecat', ['ui.routing']).
+  config(['$stateProvider', function($stateProvider) {
+  $stateProvider
+      .state('phones', { 
+          views: { 
+              'fnTpl': { template: { 
+                  fn: ['$http', function($http) { return 'Hello Phones'; } ] } 
+              },
+              'urlTpl': { template: { url: 'phones.html'; } },
+              'htmlTpl': { template: { html: 'Hello Phones' } },
+          }
+      })
+      .transition('*', 'phones', function ($view) { $view.clear('htmlTpl'); $view.setIfAbsent('htmlTpl', 'Hello More Phones'); }
+}]);
+```
+
+Which would overwrite the standard behavior in this case, and if we come from a state that already had the `htmlTpl` defined, we leave it alone. It is a bit cryptic here that we call ".clear". This will be covered in more detail in the [[View Provider]] section.
