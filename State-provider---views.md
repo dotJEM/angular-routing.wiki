@@ -2,7 +2,7 @@ We have already covered that each state can define multiple views and how the co
 
 So lets look at the different ways you can define a template on a view.
 
-## The Template Object
+## Defining Templates
 
 There is a number of ways to configure a template for a view, common for all of them is that you do it by the `template` property on a view.
 
