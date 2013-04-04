@@ -36,7 +36,9 @@ angular.module('phonecat', ['ui.routing']).
   config(['$stateProvider', function($stateProvider) {
   $stateProvider
       .state('phones', { 
-          views: { 'main': { template: ['$http', function($http) { return 'Hello Phones'; } ] } }
+          views: { 'main': { 
+              template: ['$http', function($http) { return 'Hello Phones'; } ] } 
+          }
       })
 }]);
 ```
@@ -51,7 +53,9 @@ angular.module('phonecat', ['ui.routing']).
   $stateProvider
       .state('phones', { 
           views: { 
-              'fnTpl': { template: { fn: ['$http', function($http) { return 'Hello Phones'; } ] } },
+              'fnTpl': { template: { 
+                  fn: ['$http', function($http) { return 'Hello Phones'; } ] } 
+              },
               'urlTpl': { template: { url: 'phones.html'; } },
               'htmlTpl': { template: { html: 'Hello Phones' } },
           }
