@@ -4,6 +4,7 @@ In addition, thought a `$stateTransitionProvider` one is able to hook into the t
 
 The implementation at it's core is very different however.
 
+Below is a list of topics covering parts of the State Provider in detail.
 
  * [[Basic Configuration|Route Provider - Basic Configuration]]
  * [[Parameters and Converters|Route Provider - Parameters and Converters]]
