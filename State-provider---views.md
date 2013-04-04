@@ -62,3 +62,5 @@ angular.module('phonecat', ['ui.routing']).
       })
 }]);
 ```
+
+This also helps you force the template provider to treat `/some/string/that/looks/like/an/url` as a pure html template. Where the automatic detection of what the `template` property was, would fail.
