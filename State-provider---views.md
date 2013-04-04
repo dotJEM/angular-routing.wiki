@@ -1,0 +1,58 @@
+We have already covered that each state can define multiple views and how the controller can be attached.
+
+So lets look at the different ways you can define a template on a view.
+
+## The Template Object
+
+There is a number of ways to configure a template for a view, common for all of them is that you do it by the `template` property on a view.
+
+#### Template as a String
+
+The most common case might be to have a template defined as a simple string containing html or an URL to a file stored on the server.
+
+To determine which is used, the regular expression `^(((http|https|ftp)://([\w-\d]+\.)+[\w-\d]+){0,1}(/[\w~,;\-\./?%&+#=]*))$` with the case insensitive option is used, if it matches, the string is treated as an URL, otherwise it is returned as is. This may match more than what you wants it to, or maybe you actually wanted to use "http://github.com" as a value for the template. If that is the case, see the Template Object
+
+```javascript
+angular.module('phonecat', ['ui.routing']).
+  config(['$stateProvider', function($stateProvider) {
+  $stateProvider
+      .state('phones', { 
+          views: { 'main': { template: 'phones.html' } }
+      })
+}]);
+```
+
+#### Template as an Function
+
+The most common case might be to have a template defined as an URL to a file stored on the server.
+If the template needs to be a bit more dynamic, or you wan't to select it based on parameters or something else, you can use a function (or an array with a function as the last element, and the preceeding elements to define dependencies, like we are use to in Angular)
+
+The function can either return a string containing the template as html, or a promise that resolves to a string.
+
+```javascript
+angular.module('phonecat', ['ui.routing']).
+  config(['$stateProvider', function($stateProvider) {
+  $stateProvider
+      .state('phones', { 
+          views: { 'main': { template: ['$http', function($http) { return 'Hello Phones'; } ] } }
+      })
+}]);
+```
+
+#### Template as an Object
+
+The final way, which is also useful if you wish to be explicit in what type of template you provide, is a "template definition object". which defines one of 3 properties: `html`, `url` or `fn`.
+
+```javascript
+angular.module('phonecat', ['ui.routing']).
+  config(['$stateProvider', function($stateProvider) {
+  $stateProvider
+      .state('phones', { 
+          views: { 
+              'fnTpl': { template: { fn: ['$http', function($http) { return 'Hello Phones'; } ] } },
+              'urlTpl': { template: { url: 'phones.html'; } },
+              'htmlTpl': { template: { html: 'Hello Phones' } },
+          }
+      })
+}]);
+```
