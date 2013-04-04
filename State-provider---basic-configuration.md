@@ -11,3 +11,5 @@ angular.module('phonecat', ['ui.routing']).
 }]);
 ```
 
+In it self that is not really useful, but the state it self can have views added as well as onEnter/onExit handlers.
+
