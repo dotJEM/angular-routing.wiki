@@ -10,7 +10,9 @@ There is a number of ways to configure a template for a view, common for all of 
 
 The most common case might be to have a template defined as a simple string containing html or an URL to a file stored on the server.
 
-To determine which is used, the regular expression `^(((http|https|ftp)://([\w-\d]+\.)+[\w-\d]+){0,1}(/[\w~,;\-\./?%&+#=]*))$` with the case insensitive option is used, if it matches, the string is treated as an URL, otherwise it is returned as is. This may match more than what you wants it to, or maybe you actually wanted to use "http://github.com" as a value for the template. If that is the case, see the Template Object
+To determine which is used, the regular expression `^(((http|https|ftp)://([\w-\d]+\.)+[\w-\d]+){0,1}(/?[\w~,;\-\./?%&+#=]*))$` with the case insensitive option is used, if it matches, the string is treated as an URL, otherwise it is returned as is. This may match more than what you wants it to, or maybe you actually wanted to use "http://github.com" as a value for the template.
+
+If for any case, the string you provided isn't working as it should, try using the Template Object instead.
 
 ```javascript
 angular.module('phonecat', ['ui.routing']).
