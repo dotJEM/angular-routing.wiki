@@ -90,7 +90,10 @@ angular.module('phonecat', ['ui.routing']).
               'htmlTpl': { template: { html: 'Hello Phones' } },
           }
       })
-      .transition('*', 'phones', function ($view) { $view.clear('htmlTpl'); $view.setIfAbsent('htmlTpl', 'Hello More Phones'); }
+      .transition('*', 'phones', function ($view) {
+          $view.clear('htmlTpl');
+          $view.setIfAbsent('htmlTpl', 'Hello More Phones');
+      });
 }]);
 ```
 
