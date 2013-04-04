@@ -38,3 +38,20 @@ angular.module('phonecat', ['ui.routing']).
       .when('/phones/:id', { state: 'phones.detail', reloadOnSearch: false })
 }]);
 ```
+
+As you may notice, the defined route on child states are concatenated to the parent state. What happens is that the state provider will concatenate all defined routes until the root state to define the full route.
+
+If you wish to have a child state activated by a route that doesn't have any relation to any of the routes defined on any of the above states, you need to use the `$routeProvider` directly instead:
+
+```javascript
+angular.module('phonecat', ['ui.routing']).
+  config(['$stateProvider', '$routeProvider', function($stateProvider, $routeProvider) {
+  $stateProvider
+      .state('phones', { route: '/phones' })
+      .state('phones.category', { route: '/:category' })
+      .state('phones.detail', { ... });
+
+  $routeProvider.
+      .when('/{regex(^nokia.*|iphone.*|htc.*$):id}', { state: 'phones.detail' });
+}]);
+```
