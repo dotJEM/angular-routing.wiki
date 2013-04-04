@@ -10,14 +10,3 @@ Below is a list of topics covering parts of the State Provider in detail.
  * [[Parameters and Converters|State Provider - Views]]
  * [[Routes|State Provider - Routes]]
  * [[Transitions|State Provider - Transitions]]
-
-
-# Basic Configuration
-
-
-
-# Views
-
-# Routes
-
-# Transitions
