@@ -53,7 +53,7 @@ angular.module('phonecat', ['ui.routing']).
 }]);
 ```
 
-Note that the template is suddenly an object with an `html` property, there is a number of ways to configure templates, that is covered in the section about templates.
+_Note that the template is suddenly an object with an `html` property, there is a number of ways to configure templates, that is covered in the section about [[views|State Provider - Views]]._
 
 ## Controllers
 
