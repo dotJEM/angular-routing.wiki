@@ -6,12 +6,11 @@ The implementation at it's core is very different however.
 
 Below is a list of topics covering parts of the State Provider in detail.
 
- * [[Basic Configuration|Route Provider - Basic Configuration]]
- * [[Parameters and Converters|Route Provider - Parameters and Converters]]
- * [[Decorators|Route Provider - Decorators]]
- * [[Case Sensitivity|Route Provider - Case Sensitivity]]
- * [[A Word on Trailing Slashes|Route Provider - A Word on Trailing Slashes]]
- * [[Legacy Support|Route Provider - Legacy Support]]
+ * [[Basic Configuration|State Provider - Basic Configuration]]
+ * [[Parameters and Converters|State Provider - Views]]
+ * [[Routes|State Provider - Routes]]
+ * [[Transitions|State Provider - Transitions]]
+
 
 # Basic Configuration
 
