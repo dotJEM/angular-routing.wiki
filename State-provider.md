@@ -7,7 +7,7 @@ The implementation at it's core is very different however.
 Below is a list of topics covering parts of the State Provider in detail.
 
 * [[Basic Configuration|State Provider - Basic Configuration]]
-* [[Basic Configuration|State Provider - Hierarchy Configuration]]
+* [[Hierarchy Configuration|State Provider - Hierarchy Configuration]]
 * [[Parameters and Converters|State Provider - Views]]
 * [[Routes|State Provider - Routes]]
 * [[Transitions|State Provider - Transitions]]
