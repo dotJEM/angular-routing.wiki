@@ -12,19 +12,28 @@ angular.module('phonecat', ['ui.routing']).
   $stateProvider
       .state('phones', { 
           views: {
-              'main': { template: 'phones.html', controller: PhonesCtrl },
+              'main': { 
+                  template: 'phones.html', 
+                  controller: PhonesCtrl
+              },
               'hint': { template: { html: '@phones' } } 
           }
       })
       .state('phones.list', { 
           views: {
-              'main.content': { template: 'phones.list.html', controller: PhonesListCtrl },
+              'main.content': { 
+                  template: 'phones.list.html', 
+                  controller: PhonesListCtrl 
+              },
               'hint': { template: { html: '@phones.list' } } 
           }
       })
       .state('phones.detail', { 
           views: {
-              'main.content': { template: 'phones.detail.html', controller: PhonesDetailsCtrl },
+              'main.content': { 
+                  template: 'phones.detail.html', 
+                  controller: PhonesDetailsCtrl 
+              },
               'hint': { template: { html: '@phones.list' } } 
           }
       })
@@ -43,19 +52,28 @@ angular.module('phonecat', ['ui.routing']).
   $stateProvider
       .state('phones', { 
           views: {
-              'main': { template: 'phones.html', controller: PhonesCtrl },
+              'main': { 
+                  template: 'phones.html', 
+                  controller: PhonesCtrl 
+              },
               'hint': { template: { html: '@phones' } } 
           },
           children: [
               'list': { 
                   views: {
-                      'main.content': { template: 'phones.list.html', controller: PhonesListCtrl },
+                      'main.content': { 
+                          template: 'phones.list.html', 
+                          controller: PhonesListCtrl 
+                      },
                       'hint': { template: { html: '@phones.list' } } 
                   }
               },
               'detail', { 
                   views: {
-                      'main.content': { template: 'phones.detail.html', controller: PhonesDetailsCtrl },
+                      'main.content': { 
+                          template: 'phones.detail.html', 
+                          controller: PhonesDetailsCtrl 
+                      },
                       'hint': { template: { html: '@phones.list' } } 
                   }
               }
