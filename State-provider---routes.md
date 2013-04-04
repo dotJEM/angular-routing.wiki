@@ -55,3 +55,5 @@ angular.module('phonecat', ['ui.routing']).
       .when('/{regex(^nokia.*|iphone.*|htc.*$):id}', { state: 'phones.detail' });
 }]);
 ```
+
+The reason for this is that the other case seems to be the more common case.
