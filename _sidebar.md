@@ -9,7 +9,7 @@
  * [[Legacy Support|Route Provider - Legacy Support]]
 * [[State Provider]]
  * [[Basic Configuration|State Provider - Basic Configuration]]
- * [[Basic Configuration|State Provider - Hierarchy Configuration]]
+ * [[Hierarchy Configuration|State Provider - Hierarchy Configuration]]
  * [[Parameters and Converters|State Provider - Views]]
  * [[Routes|State Provider - Routes]]
  * [[Transitions|State Provider - Transitions]]
