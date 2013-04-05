@@ -1,4 +1,4 @@
-## [[Home]]
+**[[Home]]**
 
 * [[Route Provider]]
  * [[Basic Configuration|Route Provider - Basic Configuration]]
