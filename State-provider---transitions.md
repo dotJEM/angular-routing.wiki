@@ -32,8 +32,8 @@ All these are just special case transitions and can be defined like below as wel
 
 ```javascript
 angular.module('phonecat', ['ui.routing']).
-  config(['$stateProvider', function($stateProvider) {
-  $stateProvider
+  config(['$stateTransitionProvider', function($stateTransitionProvider) {
+  $stateTransitionProvider
       .transition('*', 'phones', function($transition) { })
       .transition('phones', 'tablets', function($transition) { })
       .transition('*', 'convertible' {
@@ -74,8 +74,8 @@ And again, just as with on enter, these are just special case transitions and ca
 
 ```javascript
 angular.module('phonecat', ['ui.routing']).
-  config(['$stateProvider', function($stateProvider) {
-  $stateProvider
+  config(['$stateTransitionProvider', function($stateTransitionProvider) {
+  $stateTransitionProvider
       .transition('phones', '*', function($transition) { })
       .transition('tablets', 'phones', function($transition) { })
       .transition('convertible', '*' {
