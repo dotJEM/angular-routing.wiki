@@ -77,8 +77,10 @@ Since this really just iterates through the list and register the handler for ea
 angular.module('demo', ['ui.routing']).
   config(['$stateTransitionProvider', function($stateTransitionProvider) {
   $stateTransitionProvider
-      .transition(['book', 'book.item.*', 'book.list.*'], ['paper', 'pen.*'], function($transition) { 
-          console.log('Handle all the above, this creates to many combinations to write out'); 
+      .transition(['book', 'book.item.*', 'book.list.*'], 
+                  ['paper', 'pen.*'], function($transition) { 
+          console.log('Handle all the above, this creates'
+                    + ' to many combinations to write out'); 
       })
 }]);
 ```
