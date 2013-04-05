@@ -18,3 +18,5 @@
  * [[Stage Handlers|Transition Provider - Stage Handlers]]
  * [[Targeting Multiple States|Transition Provider - Targeting Multiple States]]
 * [[View Provider]]
+ * [[Updating Views|View Provider - Updating Views]]
+ * [[Transactions|View Provider - Transactions]]
