@@ -28,9 +28,15 @@ angular.module('door', ['ui.routing']).
   config(['$stateTransitionProvider', function($stateTransitionProvider) {
   $stateTransitionProvider
       .transition('*', '*', {
-          before: function($transition) { console.log('This is the Before handler saying Hello!'); },
-          between: function($transition) { console.log('This is the Between handler saying Hello!'); },
-          after: function($transition) { console.log('This is the After handler saying Hello!'); }
+          before: function($transition) { 
+              console.log('This is the Before handler saying Hello!'); 
+          },
+          between: function($transition) { 
+              console.log('This is the Between handler saying Hello!'); 
+          },
+          after: function($transition) { 
+              console.log('This is the After handler saying Hello!'); 
+          }
       )
 }]);
 ```
