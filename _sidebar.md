@@ -14,7 +14,4 @@
  * [[Routes|State Provider - Routes]]
  * [[Transitions|State Provider - Transitions]]
 * [[Transition Provider]]
- * [[Basic Configuration|Transition Provider - Basic Configuration]]
- * [[Stage Handlers|Transition Provider - Stage Handlers]]
- * [[Targeting Multiple Transitions|Transition Provider - Targeting Multiple Transitions]]
 * [[View Provider]]
