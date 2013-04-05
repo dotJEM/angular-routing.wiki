@@ -23,10 +23,12 @@ angular.module('demo', ['ui.routing']).
   config(['$stateTransitionProvider', function($stateTransitionProvider) {
   $stateTransitionProvider
       .transition('*', 'state', function($transition) { 
-          console.log('This handler will get called for all transitions to "state"'); 
+          console.log('This handler will get called for all'
+                    + ' transitions to "state"'); 
       })
       .transition('state', '*', function($transition) { 
-          console.log('This handler will get called for all transitions from "state"'); 
+          console.log('This handler will get called for all'
+                    + ' transitions from "state"'); 
       })
 }]);
 ```
@@ -56,14 +58,16 @@ In addition to using the ´*´ wildcart to target multiple states, it is also po
 angular.module('demo', ['ui.routing']).
   config(['$stateTransitionProvider', function($stateTransitionProvider) {
   $stateTransitionProvider
-      .transition(['book', 'book.item', 'book.list'], 'paper', function($transition) { 
-          console.log('This handler will get called for transitions from'
-                    + ' "book", "book.item" and "book.list" to "paper"'); 
-      })
-      .transition('paper', ['book', 'book.item', 'book.list'], function($transition) { 
-          console.log('This handler will get called for transitions to'
-                    + ' "book", "book.item" and "book.list" from "paper"'); 
-      })
+      .transition(['book', 'book.item', 'book.list'], 'paper', 
+          function($transition) { 
+              console.log('This handler will get called for transitions from'
+                        + ' "book", "book.item" and "book.list" to "paper"'); 
+          })
+      .transition('paper', ['book', 'book.item', 'book.list'],
+          function($transition) { 
+              console.log('This handler will get called for transitions to'
+                        + ' "book", "book.item" and "book.list" from "paper"'); 
+          })
 }]);
 ```
 
