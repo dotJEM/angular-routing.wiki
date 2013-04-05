@@ -13,4 +13,4 @@ Below is a list of topics covering parts of the State Transition Provider in det
 
 * [[Basic Configuration|Transition Provider - Basic Configuration]]
 * [[Stage Handlers|Transition Provider - Stage Handlers]]
-* [[Targeting Multiple Transitions|Transition Provider - Targeting Multiple Transitions]]
+* [[Targeting Multiple States|Transition Provider - Targeting Multiple States]]
