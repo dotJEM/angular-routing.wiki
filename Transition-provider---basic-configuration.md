@@ -12,14 +12,14 @@ angular.module('door', ['ui.routing']).
           console.log('Door was unlocked'); 
       })
       .transition('locked', 'open', function($transition) { 
-          console.log('Can't open a locked door!');
+          console.log("Can't open a locked door!");
           $transition.cancel();
       })
       .transition('open', 'closed', function($transition) {
           console.log('Door was closed'); 
       })
       .transition('open', 'locked', function($transition) {
-          console.log('Can't lock an open door!');
+          console.log("Can't lock an open door!");
           $transition.cancel();
       })
       .transition('closed', 'open', function($transition) {
