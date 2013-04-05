@@ -40,3 +40,17 @@ angular.module('door', ['ui.routing']).
       )
 }]);
 ```
+
+We don't have to define all of them, we could settle for just one or two of them.
+
+```javascript
+angular.module('door', ['ui.routing']).
+  config(['$stateTransitionProvider', function($stateTransitionProvider) {
+  $stateTransitionProvider
+      .transition('*', '*', {
+          after: function($transition) { 
+              console.log('This is the After handler saying Hello!'); 
+          }
+      )
+}]);
+```
