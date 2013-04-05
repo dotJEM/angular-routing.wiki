@@ -1,0 +1,1 @@
+Configuration of the `$stateTransitionProvider` can be very simple or extreme complex.
