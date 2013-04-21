@@ -41,7 +41,7 @@ angular.module('demo', ['ui.routing']).
   $stateTransitionProvider
       .transition('*', 'state.*', function($transition) { 
           console.log('This handler will get called for all transitions to'
-                    + ' "state" or any of it\'s descendant states'); 
+                    + ' "state" or any of its descendant states'); 
       })
       .transition('state.*', '*', function($transition) { 
           console.log('This handler will get called for all transitions from'
