@@ -98,3 +98,39 @@ angular.module('phonecat', ['ui.routing']).
 ```
 
 Which would overwrite the standard behavior in this case, and if we come from a state that already had the `htmlTpl` defined, we leave it alone. It is a bit cryptic here that we call ".clear". This will be covered in more detail in the [[View Provider]] section, where transactions are covered, and how they behave compared to direct updates.
+
+## Sticky Flags
+
+When defining views in states, it is possible to provide a sticky flag which provides better control over weather a view is updated or not.
+
+```javascript
+angular.module('phonecat', ['ui.routing']).
+  config(['$stateProvider', function($stateProvider) {
+  $stateProvider
+      .state('phones', { 
+          views: { 
+              'booleanSticky': { 
+                  sticky: true,
+                  template: 'sticky stuff'
+              },
+              'stringSticky': { 
+                  sticky: 'imSticky',
+                  template: 'sticky stuff'
+              },
+              'fnSticky': { 
+                  sticky: ['$to', function($to) { return 'imSticky'; }],
+                  template: 'sticky stuff'
+              },
+          }
+      })
+}]);
+```
+
+As shown in the example, within states, a sticky flag can be defined in three ways:
+
+* **boolean**: if sticky is defined as `true`, sticky will take the fullname from the state the view is defined on, in the example this would be `root.phones`.
+* **string**: if sticky is defined as a string, it will be used as is.
+* **function**: if sticky is defined as a function, the function will be called using the `$injector` service, the `$to` and `$from` states will be provided, the function must return a string.
+
+In all cases the sticky flag will be provided to the view which will determine what to do. The state provider will then call the view service with: `$view.setOrUpdate(viewname, template, controller, sticky)`.
+
