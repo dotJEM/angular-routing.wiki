@@ -134,3 +134,4 @@ As shown in the example, within states, a sticky flag can be defined in three wa
 
 In all cases the sticky flag will be provided to the view which will determine what to do. The state provider will then call the view service with: `$view.setOrUpdate(viewname, template, controller, sticky)`.
 
+If a view is made sticky, then it's sticky flag is compared to the previous update for the view, if the sticky flags match, the view is not reloaded, instead it will call the `refresh` function if defined on the view scope, otherwise it will raise an `$refresh` event.
