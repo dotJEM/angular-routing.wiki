@@ -99,7 +99,7 @@ angular.module('phonecat', ['ui.routing']).
 
 Which would overwrite the standard behavior in this case, and if we come from a state that already had the `htmlTpl` defined, we leave it alone. It is a bit cryptic here that we call ".clear". This will be covered in more detail in the [[View Provider]] section, where transactions are covered, and how they behave compared to direct updates.
 
-## Sticky Flags
+## Sticky Views
 
 When defining views in states, it is possible to provide a sticky flag which provides better control over weather a view is updated or not.
 
