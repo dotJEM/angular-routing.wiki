@@ -4,8 +4,8 @@ This is done by calling the `beginUpdate`,
 
 ```javascript
 var t = $view.beginUpdate();
-t.clear();
-t.setOrUpdate('root', 'root.html');
-t.setOrUpdate('hint', 'hint.html');
+$view.clear();
+$view.setOrUpdate('root', 'root.html');
+$view.setOrUpdate('hint', 'hint.html');
 t.commit();
 ```
