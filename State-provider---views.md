@@ -130,7 +130,7 @@ As shown in the example, within states, a sticky flag can be defined in three wa
 
 * **boolean**: if sticky is defined as `true`, sticky will take the fullname from the state the view is defined on, in the example this would be `root.phones`.
 * **string**: if sticky is defined as a string, it will be used as is.
-* **function**: if sticky is defined as a function, the function will be called using the `$injector` service, the `$to` and `$from` states will be provided, the function must return a string.
+* **function**: if sticky is defined as a function, the function will be called using the `$injector` service, the `$to` and `$from` states will be provided as locals for the `$injector`, the function must return a string.
 
 In all cases the sticky flag will be provided to the view which will determine what to do. The state provider will then call the view service with: `$view.setOrUpdate(viewname, template, controller, sticky)`.
 
