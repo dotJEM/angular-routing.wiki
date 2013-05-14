@@ -21,3 +21,29 @@ If the state has an associated route, that route will be activated and the locat
 To lookup a state, use `lookup`...
 
 * path: a path to the state that can either be relative to the current state or from the root.
+
+Path is inspired by XPath and supports a subset of that syntax.
+
+* `.` : current state
+* `..` : parent state
+* `/` : path separator
+* `[]` : index selector, errors on overflow
+* `$node()` : sibling selector, can overflow
+
+Using these selectors, the following are examples of paths:
+
+* `state` : Selects `state` from the current node.
+* `/state` : Selects `state` from the root.
+* `./state` : Selects `state` from the current node.
+* `./state/child` : Selects `child` under `state` from the current node.
+* `../state` : Selects `state` under the parent of the current state.
+* `[0]` : Selects the first child of the current state.
+* `[-1]` : Selects the last child of the current state.
+* `./state/[-1]` : Selects the last child under `state` under current state.
+* `$node(1)` : Selects the next sibling of the current state.
+* `$node(-1)` : Selects the previous sibling of the current state.
+
+Note that if there when using `$node()`, it allows for overflow. this means if you are at the last child of a state and selects `$node(1)`, it will select the first child instead.
+
+Errors will be thrown in cases where the path isn't valid.
+The root state it self can't be selected. (The root state is implicitly defined by the system, when defining `.state('home', {...});`, the state `home` isn't a root state, it is instead a child of root.
