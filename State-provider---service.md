@@ -16,6 +16,18 @@ To transition to another state, use `goto`...
 
 If the state has an associated route, that route will be activated and the location with change it the address bar of the browser. It is also important that all parameters are defined for such route, however if the previous state defines any of those, they won't need to be redefined.
 
+e.g. say the following states are defined:
+
+```javascript
+$stateProvider
+  .state('home', { route: '/home/:homeParam' })
+  .state('home.child', { route: '/child/:childParam' })
+```
+
+* To activate the `home` state, a call to goto must include the `:homeParam`, e.g `.goto('home', { homeParam: 'goHome' } );`.
+* To activate the `home.child` state, a call to goto must include the `:homeParam` and the `:childParam` , e.g `.goto('home.child', { homeParam: 'goHome', childParam: 'goChild' } );`.
+* To activate the `home.child` state when currently in the `home` state, a call to goto must include the the `:childParam` and can optionally include the `:homeParam`, e.g `.goto('home', { childParam: 'goChild' } );` or `.goto('home.child', { homeParam: 'goHome', childParam: 'goChild' } );`.
+
 #### Lookup
 
 To lookup a state, use `lookup`...
