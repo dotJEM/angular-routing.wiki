@@ -61,6 +61,8 @@ $state.goto('home.child', { homeParam: 2, childParam: 2 } );
 $state.goto('home.child', { childParam: 4 } );
 // - location set to: '/home/2/child/4'
 
+$state.goto('home.child', { homeParam: 4 } );
+// - location set to: '/home/4/child/4'
 ```
 
 #### Lookup
