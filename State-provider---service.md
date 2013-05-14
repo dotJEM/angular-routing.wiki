@@ -5,7 +5,7 @@ The state service provides a number of methods for accessing states and doing tr
 * [`$state.goto(state, params)`](https://github.com/dotJEM/angular-routing/wiki/State-provider---service#goto)
 * [`$state.lookup(path)`](https://github.com/dotJEM/angular-routing/wiki/State-provider---service#lookup)
 * [`$state.reload()`](https://github.com/dotJEM/angular-routing/wiki/State-provider---service#reload)
-* `$state.reload(state)`
+* [`$state.reload(state)`](https://github.com/dotJEM/angular-routing/wiki/State-provider---service#reload)
 
 #### Goto
 
