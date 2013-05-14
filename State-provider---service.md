@@ -2,7 +2,7 @@ The state service provides a number of methods for accessing states and doing tr
 
 * `$state.root`
 * `$state.current`
-* `$state.goto(state, params)`
+* [`$state.goto(state, params)`](#goto)
 * `$state.lookup(path)`
 * `$state.reload()`
 * `$state.reload(state)`
@@ -15,4 +15,3 @@ To transition to another state, use `goto`...
 * params: a set of parameters to use for the state.
 
 If the state has an associated route, that route will be activated and the location with change it the address bar of the browser. It is also important that all parameters are defined for such route, however if the previous state defines any of those, they won't need to be redefined.
-
