@@ -7,7 +7,7 @@ The state service provides a number of methods for accessing states and doing tr
 * `$state.reload()`
 * `$state.reload(state)`
 
-## Goto
+#### Goto
 
 To transition to another state, use `goto`...
 
