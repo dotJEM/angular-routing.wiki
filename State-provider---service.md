@@ -15,3 +15,10 @@ To transition to another state, use `goto`...
 * params: a set of parameters to use for the state.
 
 If the state has an associated route, that route will be activated and the location with change it the address bar of the browser. It is also important that all parameters are defined for such route, however if the previous state defines any of those, they won't need to be redefined.
+
+#### Lookup
+
+To lookup a state, use `lookup`...
+
+* path: a path to the state that can either be relative to the current state or from the root.
+
