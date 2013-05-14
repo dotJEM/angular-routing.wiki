@@ -47,3 +47,18 @@ Note that if there when using `$node()`, it allows for overflow. this means if y
 
 Errors will be thrown in cases where the path isn't valid.
 The root state it self can't be selected. (The root state is implicitly defined by the system, when defining `.state('home', {...});`, the state `home` isn't a root state, it is instead a child of root.
+
+#### Reload
+
+To force reload a state, use `relaod`...
+
+* state: (optional) can be string, state object or boolean
+ * call `.reload()` to reload only the current leaf state.
+ * call `.reload(true)` to reload all active states from the root state to the current leaf.
+ * call `.reload('state.full.name')` to reload all states from `state.full.name` and down to the current leaf.
+
+E.g. if the current state is `state.full.name.to.here` and `.reload()` is called then all views etc. will be reloaded for the leaf state `here`.
+
+If `.reload(true)` called, views etc. will be reloaded for all the states `state`, `full`, `name`, `to`, `here`.
+
+Finally if  `.reload('state.full.name')` is called, views etc. will be reloaded for the states `name`, `to`, `here`.
