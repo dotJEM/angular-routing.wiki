@@ -13,6 +13,7 @@
  * [[Views|State Provider - Views]]
  * [[Routes|State Provider - Routes]]
  * [[Transitions|State Provider - Transitions]]
+ * [[State Service|State Provider - Service]]
 * [[Transition Provider]]
  * [[Basic Configuration|Transition Provider - Basic Configuration]]
  * [[Stage Handlers|Transition Provider - Stage Handlers]]
