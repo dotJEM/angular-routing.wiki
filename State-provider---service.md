@@ -24,9 +24,44 @@ $stateProvider
   .state('home.child', { route: '/child/:childParam' })
 ```
 
-* To activate the `home` state, a call to goto must include the `:homeParam`, e.g `.goto('home', { homeParam: 'goHome' } );`.
-* To activate the `home.child` state, a call to goto must include the `:homeParam` and the `:childParam` , e.g `.goto('home.child', { homeParam: 'goHome', childParam: 'goChild' } );`.
-* To activate the `home.child` state when currently in the `home` state, a call to goto must include the the `:childParam` and can optionally include the `:homeParam`, e.g `.goto('home', { childParam: 'goChild' } );` or `.goto('home.child', { homeParam: 'goHome', childParam: 'goChild' } );`.
+To activate the `home` state, a call to goto must include the `:homeParam` e.g:
+
+```javascript
+$state.goto('home', { homeParam: 'goHome' } );
+```
+
+To activate the `home.child` state, a call to goto must include the `:homeParam` and the `:childParam` e.g:
+
+```javascript
+$state.goto('home.child', { homeParam: 'goHome', childParam: 'goChild' } );
+```
+
+To activate the `home.child` state when currently in the `home` state, a call to goto must include the the `:childParam` and can optionally include the `:homeParam` e.g:
+
+```javascript
+$state.goto('home.child', { childParam: 'goChild' } );
+$state.goto('home.child', { homeParam: 'goHome', childParam: 'goChild' } );
+```
+
+We can leave out the home param as that is already defined in the current set of params, that also means we can goto home from child without specifying any params, but if we wish to change it we must specify it, the following example will demonstrate a full flow:
+
+```javascript
+$state.goto('home', { homeParam: 1 } );
+// - location set to: '/home/1'
+
+$state.goto('home.child', { childParam: 1 } );
+// - location set to: '/home/1/child/1'
+
+$state.goto('home');
+// - location set to: '/home/1'
+
+$state.goto('home.child', { homeParam: 2, childParam: 2 } );
+// - location set to: '/home/2/child/2'
+
+$state.goto('home.child', { childParam: 4 } );
+// - location set to: '/home/2/child/4'
+
+```
 
 #### Lookup
 
