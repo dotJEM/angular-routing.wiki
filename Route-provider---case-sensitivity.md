@@ -6,10 +6,10 @@ Just to mirror that, the `$routeProvider` can turn on a case insensitive mode us
 angular.module('phonecat', ['ui.routing']).
   config(['$routeProvider', function($routeProvider) {
   $routeProvider
+      .ignoreCase()
       .when('/phones', {templateUrl: 'partials/phone-list.html',   controller: PhoneListCtrl})
       .when('/phones/:phoneId', {templateUrl: 'partials/phone-detail.html', controller: PhoneDetailCtrl})
-      .otherwise({redirectTo: '/phones'})
-      .ignoreCase();
+      .otherwise({redirectTo: '/phones'});
 }]);
 ```
 
