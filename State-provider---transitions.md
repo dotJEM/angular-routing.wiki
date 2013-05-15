@@ -43,6 +43,7 @@ angular.module('phonecat', ['ui.routing']).
       });
 }]);
 ```
+**Note:** The above doesn't use the Angular array notation for dependencies, this is to make the examples easier to read, you should use the array notation in production, or it won't work if minified.
 
 ## On Exit Transition
 
@@ -85,3 +86,5 @@ angular.module('phonecat', ['ui.routing']).
       });
 }]);
 ```
+
+**Note:** The above doesn't use the Angular array notation for dependencies, this is to make the examples easier to read, you should use the array notation in production, or it won't work if minified.
