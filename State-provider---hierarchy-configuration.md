@@ -40,7 +40,9 @@ angular.module('phonecat', ['ui.routing']).
 }]);
 ```
 
-The above may indicate that views also has a child to parent relation in the naming, but this is merely a good naming convention, there is no constraint on how views are named, as long as they are unique pr. page.
+The above may indicate that views also has a child to parent relation in the naming, but this is merely a good naming convention, there is no constraint on how views are named.
+
+It is recommended that they are unique however, unless you diliberately wish to load the same content into multiple areas of a page, if multiple views use the same name within a page, they will load the same content, but they will render independendly.
 
 ## Hierarchy by Children Convention
 
