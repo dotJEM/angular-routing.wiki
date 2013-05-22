@@ -5,7 +5,7 @@ The state service provides a number of methods for accessing states and doing tr
 * [`$state.goto(state, params?)`](https://github.com/dotJEM/angular-routing/wiki/State-provider---service#goto)
 * [`$state.lookup(path)`](https://github.com/dotJEM/angular-routing/wiki/State-provider---service#lookup)
 * [`$state.reload(state?)`](https://github.com/dotJEM/angular-routing/wiki/State-provider---service#reload)
-* [`$state.url(state, params?)`](https://github.com/dotJEM/angular-routing/wiki/State-provider---service#url)
+* [`$state.url(state?, params?)`](https://github.com/dotJEM/angular-routing/wiki/State-provider---service#url)
 
 #### Goto
 
@@ -99,7 +99,7 @@ The root state it self can't be selected. (The root state is implicitly defined 
 
 #### Reload
 
-To force reload a state, use `relaod`...
+To force reload a state, use `reload`...
 
 * state: (optional) can be string, state object or boolean
  * call `.reload()` to reload only the current leaf state.
@@ -111,3 +111,12 @@ E.g. if the current state is `state.full.name.to.here` and `.reload()` is called
 If `.reload(true)` called, views etc. will be reloaded for all the states `state`, `full`, `name`, `to`, `here`.
 
 Finally if  `.reload('state.full.name')` is called, views etc. will be reloaded for the states `name`, `to`, `here`.
+
+#### Url
+
+To build a url for a particular state, use `url`...
+
+* state: (optional) either the full name of a state or a state object (e.g. use `lookup` to get that object). If state is undefined, the url will be build for the current state.
+* params: (optional) a set of parameters to use for the state.
+
+If the state defined either by state, or current state does not have an route associated with it, it will throw an error.
