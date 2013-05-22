@@ -2,7 +2,11 @@ This page will try to give a more abstract overview of the goal for each major r
 
 ## v1.0: 
 
-TBD
+* Basic routing as known from Angular core with some enhancements.
+* Application state management, core features like defining and control transitioning states, bound to the routing system.
+* View state management, simple "state pr. view" management.
+* Enhanced Scrolling
+* More...
 
 ## v2.0:
 
