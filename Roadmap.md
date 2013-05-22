@@ -8,6 +8,7 @@ v1.0 is still not expected to be complete soon, so for now the plans for it is v
 * Application state management, core features like defining and control transitioning states, bound to the routing system.
 * View state management, simple "state pr. view" management.
 * Enhanced Scrolling
+* Github pages, documentation, automated releases.
 * More...
 
 ## v2.0:
