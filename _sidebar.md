@@ -1,5 +1,7 @@
 **[[Home]]**
 
+**[[Release Notes]]**
+
 **[[Roadmap]]**
 
 * [[Route Provider]]
