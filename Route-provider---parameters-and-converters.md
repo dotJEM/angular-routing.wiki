@@ -58,7 +58,7 @@ angular.module('phonecat', ['ui.routing']).
             },
             format: function (value) {
                 if(isNaN(value)) {
-                    throw new Error("Value was not acceptable for a numeric parameter.");
+                    throw new Error("...");
                 }
                 return value.toString();
             }
@@ -74,7 +74,7 @@ angular.module('phonecat', ['ui.routing']).
         } else if(isString(arg) && arg.length > 0) {
             exp = arg;
         } else {
-            throw new Error("The Regular-expression converter was not initialized with a valid object.");
+            throw new Error("...");
         }
         regex = new RegExp(exp, flags);
         return {
@@ -89,7 +89,7 @@ angular.module('phonecat', ['ui.routing']).
                 var str = value.toString();
                 var test = regex.test(str);
                 if(!test) {
-                    throw new Error("Value could not be matched by the regular expression parameter.");
+                    throw new Error("...");
                 }
                 return str;
             }
@@ -115,13 +115,15 @@ The factory function can optionally take a parameters, this will either be a str
 
 _Note: It uses the `angular.fromJSON` function, if it can't be converted as JSON it passes it on as a string instead._
 
-The factory function then returns the actual converter, which is a function that takes the parameter value as an argument.
+The factory function then returns the actual converter, which can be a function that takes the parameter value as an argument, or it can be an object defining to properties: `parse` and `format`.
 
-#### Converter Function
+If we define the converter just as a function that is the same as the `parse` function, and the `format` will be replaced by a call to the objects `toString` method.
+ 
+#### Parse Function
 
-The converter can either return a boolean, where true indicates that it accepts the parameter or false that it rejects it.
+The parse funtion can either return a boolean, where true indicates that it accepts the parameter or false that it rejects it.
 
-It can also return an object like both the `num` and `regex` converter does:
+It can also return an object like both the `num` and `regex` converters parse functions does:
 
 ```javascript
 return {
@@ -130,4 +132,10 @@ return {
 };
 ```
 
-This can be used to convert the parameter from a string to an object, in the above case we convert it to another primitive type, a Number.
+This can be used to convert the parameter from a string to an object, in the above case we convert it to a Number.
+
+#### Format Function
+
+The format function should return a string that represents the value provided as it should be in the url.
+
+It is recommended to keep converters as simple as possible and simply use an objects "toString" method, which is the same thing that is done if we don't define a formatter for the converter, however defining a formatter explicitly enables us to add validation so that we will only allow to construct urls that are valid.
