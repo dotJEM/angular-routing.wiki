@@ -46,42 +46,60 @@ It is also possible to create your own converters. To do this, use the `convert`
 ```javascript
 angular.module('phonecat', ['ui.routing']).
   config(['$routeProvider', function($routeProvider) {
-  $routeProvider.
-      .convert('num', function() {
-              return function(param) {
-                  var accepts = !isNaN(param);
-                  return {
-                      accept: accepts,
-                      value: accepts ? Number(param) : 0
-                  };
-              }
-          });
-      .convert('regex', function(arg) {
-              var exp,
-                  flags = '',
-                  regex;
-
-              if (isObject(arg) && isDefined(arg.exp)) {
-                  exp = arg.exp;
-                  if (isDefined(arg.flags))
-                      flags = arg.flags;
-
-              } else if (isString(arg) && arg.length > 0) {
-                  exp = arg;
-              } else {
-                  throw new Error("...");
-              }
-
-              regex = new RegExp(exp, flags);
-              return function(param) {
-                  var accepts = regex.test(param);
-                  return {
-                      accept: accepts,
-                      value: accepts ? regex.exec(param) : null
-                  };
-              }
-          });
-      .convert('', function() { return function(param) { return true; }; });
+  $routeProvider
+    .convert('num', function () {
+        return {
+            parse: function (param) {
+                var accepts = !isNaN(param);
+                return {
+                    accept: accepts,
+                    value: accepts ? Number(param) : 0
+                };
+            },
+            format: function (value) {
+                if(isNaN(value)) {
+                    throw new Error("Value was not acceptable for a numeric parameter.");
+                }
+                return value.toString();
+            }
+        };
+    })
+    .convert('regex', function (arg) {
+        var exp, flags = '', regex;
+        if(isObject(arg) && isDefined(arg.exp)) {
+            exp = arg.exp;
+            if(isDefined(arg.flags)) {
+                flags = arg.flags;
+            }
+        } else if(isString(arg) && arg.length > 0) {
+            exp = arg;
+        } else {
+            throw new Error("The Regular-expression converter was not initialized with a valid object.");
+        }
+        regex = new RegExp(exp, flags);
+        return {
+            parse: function (param) {
+                var accepts = regex.test(param);
+                return {
+                    accept: accepts,
+                    value: accepts ? regex.exec(param) : null
+                };
+            },
+            format: function (value) {
+                var str = value.toString();
+                var test = regex.test(str);
+                if(!test) {
+                    throw new Error("Value could not be matched by the regular expression parameter.");
+                }
+                return str;
+            }
+        };
+    })
+    .convert('', function () {
+        return function (param) {
+            return true;
+        };
+    });
 }]);
 ```
 
