@@ -94,6 +94,11 @@ Using these selectors, the following are examples of paths:
 
 Note that if there when using `$node()`, it allows for overflow. this means if you are at the last child of a state and selects `$node(1)`, it will select the first child instead.
 
+Finally it is also possible to select states by their full name, however as `state` would also be a valid relative selector, full name selection is only used when the name contains a `.`, this means that if you wish to select the states directly under root by name you will have to use either the syntax above or it's full name with root included:
+
+* `root.state`: Selects `state` under root.
+* `/state` : Selects `state` under root.
+
 Errors will be thrown in cases where the path isn't valid.
 The root state it self can't be selected. (The root state is implicitly defined by the system, when defining `.state('home', {...});`, the state `home` isn't a root state, it is instead a child of root.
 
