@@ -7,7 +7,7 @@ The `$stateProvider` provides configuring states in a hierarchy in two ways.
 One way is using a name convention for states where `.` is used to separate state levels. So that the state `phones.list` becomes a child of `phones`, it is important however that `phones` is defined before it's children.
 
 ```javascript
-angular.module('phonecat', ['ui.routing']).
+angular.module('phonecat', ['dotjem.routing']).
   config(['$stateProvider', function($stateProvider) {
   $stateProvider
       .state('phones', { 
@@ -49,7 +49,7 @@ It is recommended that they are unique however, unless you diliberately wish to 
 Another way of defining the above is through a children property on the state it self.
 
 ```javascript
-angular.module('phonecat', ['ui.routing']).
+angular.module('phonecat', ['dotjem.routing']).
   config(['$stateProvider', function($stateProvider) {
   $stateProvider
       .state('phones', { 
