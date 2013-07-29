@@ -7,7 +7,7 @@ But since the `$stateProvider` provides a number of sort hands for certain trans
 On enter transitions can be defined directly on a state like so:
 
 ```javascript
-angular.module('phonecat', ['ui.routing']).
+angular.module('phonecat', ['dotjem.routing']).
   config(['$stateProvider', function($stateProvider) {
   $stateProvider
       .state('phones', { onEnter: function($transition) { } })
@@ -31,7 +31,7 @@ angular.module('phonecat', ['ui.routing']).
 All these are just special case transitions and can be defined like below as well:
 
 ```javascript
-angular.module('phonecat', ['ui.routing']).
+angular.module('phonecat', ['dotjem.routing']).
   config(['$stateTransitionProvider', function($stateTransitionProvider) {
   $stateTransitionProvider
       .transition('*', 'phones', function($transition) { })
@@ -50,7 +50,7 @@ angular.module('phonecat', ['ui.routing']).
 Very similar to On Enter, On Exit can be defined directly on a state.
 
 ```javascript
-angular.module('phonecat', ['ui.routing']).
+angular.module('phonecat', ['dotjem.routing']).
   config(['$stateProvider', function($stateProvider) {
   $stateProvider
       .state('phones', { onExit: function($transition) { } })
@@ -74,7 +74,7 @@ angular.module('phonecat', ['ui.routing']).
 And again, just as with on enter, these are just special case transitions and can be defined like below as well:
 
 ```javascript
-angular.module('phonecat', ['ui.routing']).
+angular.module('phonecat', ['dotjem.routing']).
   config(['$stateTransitionProvider', function($stateTransitionProvider) {
   $stateTransitionProvider
       .transition('phones', '*', function($transition) { })
