@@ -3,12 +3,16 @@ Some web servers will ignore caseing, so that `http://dotjem.github.com/angular-
 Just to mirror that, the `$routeProvider` can turn on a case insensitive mode using the `ignoreCase` function.
 
 ```javascript
-angular.module('phonecat', ['ui.routing']).
+angular.module('phonecat', ['dotjem.routing']).
   config(['$routeProvider', function($routeProvider) {
   $routeProvider
       .ignoreCase()
-      .when('/phones', {templateUrl: 'partials/phone-list.html',   controller: PhoneListCtrl})
-      .when('/phones/:phoneId', {templateUrl: 'partials/phone-detail.html', controller: PhoneDetailCtrl})
+      .when('/phones', { 
+          templateUrl: 'partials/phone-list.html',
+          controller: PhoneListCtrl})
+      .when('/phones/:phoneId', {
+          templateUrl: 'partials/phone-detail.html', 
+          controller: PhoneDetailCtrl})
       .otherwise({redirectTo: '/phones'});
 }]);
 ```
