@@ -4,6 +4,8 @@
 
 **[[Roadmap]]**
 
+### Providers and Services
+
 * [[Route Provider]]
  * [[Basic Configuration|Route Provider - Basic Configuration]]
  * [[Parameters and Converters|Route Provider - Parameters and Converters]]
@@ -25,3 +27,9 @@
 * [[View Provider]]
  * [[Updating Views|View Provider - Updating Views]]
  * [[Transactions|View Provider - Transactions]]
+* [[Scroll Provider]]
+
+### Directives
+
+* [[uiView]]
+* [[uiAnchor]]
