@@ -3,7 +3,7 @@ As stated under the basic configuration, the new `$routeProvider` ships with a `
 Simply load the `ui.routing.legacy` module as well
 
 ```javascript
-angular.module('phonecat', ['ui.routing', 'ui.routing.legacy']).
+angular.module('phonecat', ['dotjem.routing', 'dotjem.routing.legacy']).
   config(['$routeProvider', function($routeProvider) {
   $routeProvider
       .when('/phones', {
