@@ -12,7 +12,7 @@ Basically this boils down to `before`, `between`, `after`. The flow of these wil
 When registering a transition handler as a function, it will be the between handler we target. Like in the example below:
 
 ```javascript
-angular.module('door', ['ui.routing']).
+angular.module('door', ['dotjem.routing']).
   config(['$stateTransitionProvider', function($stateTransitionProvider) {
   $stateTransitionProvider
       .transition('*', '*', function($transition) { 
@@ -24,7 +24,7 @@ angular.module('door', ['ui.routing']).
 If we wish to target before, after we need to provide an object as a handler defining which ones to target:
 
 ```javascript
-angular.module('door', ['ui.routing']).
+angular.module('door', ['dotjem.routing']).
   config(['$stateTransitionProvider', function($stateTransitionProvider) {
   $stateTransitionProvider
       .transition('*', '*', {
@@ -44,7 +44,7 @@ angular.module('door', ['ui.routing']).
 We don't have to define all of them, we could settle for just one or two of them.
 
 ```javascript
-angular.module('door', ['ui.routing']).
+angular.module('door', ['dotjem.routing']).
   config(['$stateTransitionProvider', function($stateTransitionProvider) {
   $stateTransitionProvider
       .transition('*', '*', {
