@@ -31,5 +31,5 @@
 
 ### Directives
 
-* [[uiView]]
-* [[uiAnchor]]
+* [[jemView]]
+* [[jemAnchor]]
