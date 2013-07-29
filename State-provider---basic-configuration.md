@@ -3,7 +3,7 @@ Configuration of the `$stateProvider` is very similar to the way the `$routeProv
 Here is a very basic example of configuring states.
 
 ```javascript
-angular.module('phonecat', ['ui.routing']).
+angular.module('phonecat', ['dotjem.routing']).
   config(['$stateProvider', function($stateProvider) {
   $stateProvider
       .state('phones', { /*.. Parameters for the state ..*/ })
@@ -18,7 +18,7 @@ In it self that is not really useful, but the state it self can have views added
 In order to mimic the functionality of the old angular routing, add a single named view and use a single `ui-view` directive with that name to target that view.
 
 ```javascript
-angular.module('phonecat', ['ui.routing']).
+angular.module('phonecat', ['dotjem.routing']).
   config(['$stateProvider', function($stateProvider) {
   $stateProvider
       .state('phones', { views: { 'main': { template: 'phones.html' } })
@@ -35,7 +35,7 @@ At this basic level you can also configure multiple views, just add a number of 
 e.g. if we had a `main` view and a `hint` view we could do.
 
 ```javascript
-angular.module('phonecat', ['ui.routing']).
+angular.module('phonecat', ['dotjem.routing']).
   config(['$stateProvider', function($stateProvider) {
   $stateProvider
       .state('phones', { 
@@ -60,7 +60,7 @@ _Note that the template is suddenly an object with an `html` property, there is 
 Standing alone like this, views are very static, but just like the original angular routing, we can add controllers to a view.
 
 ```javascript
-angular.module('phonecat', ['ui.routing']).
+angular.module('phonecat', ['dotjem.routing']).
   config(['$stateProvider', function($stateProvider) {
   $stateProvider
       .state('phones', { 
