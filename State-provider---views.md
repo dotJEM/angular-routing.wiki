@@ -15,7 +15,7 @@ To determine which is used, the regular expression `^(((http|https|ftp)://([\w-\
 If for any case, the string you provided isn't working as it should, try using the Template Object instead.
 
 ```javascript
-angular.module('phonecat', ['ui.routing']).
+angular.module('phonecat', ['dotjem.routing']).
   config(['$stateProvider', function($stateProvider) {
   $stateProvider
       .state('phones', { 
@@ -32,7 +32,7 @@ If the template needs to be a bit more dynamic, or you wan't to select it based 
 The function can either return a string containing the template as html, or a promise that resolves to a string.
 
 ```javascript
-angular.module('phonecat', ['ui.routing']).
+angular.module('phonecat', ['dotjem.routing']).
   config(['$stateProvider', function($stateProvider) {
   $stateProvider
       .state('phones', { 
@@ -48,7 +48,7 @@ angular.module('phonecat', ['ui.routing']).
 The final way, which is also useful if you wish to be explicit in what type of template you provide, is a "template definition object". which defines one of 3 properties: `html`, `url` or `fn`.
 
 ```javascript
-angular.module('phonecat', ['ui.routing']).
+angular.module('phonecat', ['dotjem.routing']).
   config(['$stateProvider', function($stateProvider) {
   $stateProvider
       .state('phones', { 
@@ -78,7 +78,7 @@ All this is done in a transaction, so no changes take effect until all view chan
 Since it is done this way, it allows you to do additional view changes from transition handlers, like so:
 
 ```javascript
-angular.module('phonecat', ['ui.routing']).
+angular.module('phonecat', ['dotjem.routing']).
   config(['$stateProvider', function($stateProvider) {
   $stateProvider
       .state('phones', { 
@@ -104,7 +104,7 @@ Which would overwrite the standard behavior in this case, and if we come from a 
 When defining views in states, it is possible to provide a sticky flag which provides better control over weather a view is updated or not.
 
 ```javascript
-angular.module('phonecat', ['ui.routing']).
+angular.module('phonecat', ['dotjem.routing']).
   config(['$stateProvider', function($stateProvider) {
   $stateProvider
       .state('phones', { 
