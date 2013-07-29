@@ -7,7 +7,7 @@ By using `*` one can target all states the the Hierarchy below.
 So if we just use `*` we target all existing states under `root`, and we can define a global handler that gets called on all transitions by using `*` both as destination and source.
 
 ```javascript
-angular.module('demo', ['ui.routing']).
+angular.module('demo', ['dotjem.routing']).
   config(['$stateTransitionProvider', function($stateTransitionProvider) {
   $stateTransitionProvider
       .transition('*', '*', function($transition) { 
@@ -19,7 +19,7 @@ angular.module('demo', ['ui.routing']).
 We can also target all transitions to or from a specific state that way:
 
 ```javascript
-angular.module('demo', ['ui.routing']).
+angular.module('demo', ['dotjem.routing']).
   config(['$stateTransitionProvider', function($stateTransitionProvider) {
   $stateTransitionProvider
       .transition('*', 'state', function($transition) { 
@@ -36,7 +36,7 @@ angular.module('demo', ['ui.routing']).
 This was global handlers, but we might also wan't to target any state below a specific state:
 
 ```javascript
-angular.module('demo', ['ui.routing']).
+angular.module('demo', ['dotjem.routing']).
   config(['$stateTransitionProvider', function($stateTransitionProvider) {
   $stateTransitionProvider
       .transition('*', 'state.*', function($transition) { 
@@ -55,7 +55,7 @@ angular.module('demo', ['ui.routing']).
 In addition to using the ´*´ wildcart to target multiple states, it is also possible to use arrays for a more specific match.
 
 ```javascript
-angular.module('demo', ['ui.routing']).
+angular.module('demo', ['dotjem.routing']).
   config(['$stateTransitionProvider', function($stateTransitionProvider) {
   $stateTransitionProvider
       .transition(['book', 'book.item', 'book.list'], 'paper', 
@@ -74,7 +74,7 @@ angular.module('demo', ['ui.routing']).
 Since this really just iterates through the list and register the handler for each of the states, wildcards can also be used:
 
 ```javascript
-angular.module('demo', ['ui.routing']).
+angular.module('demo', ['dotjem.routing']).
   config(['$stateTransitionProvider', function($stateTransitionProvider) {
   $stateTransitionProvider
       .transition(['book', 'book.item.*', 'book.list.*'], 
