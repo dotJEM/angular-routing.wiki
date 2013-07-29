@@ -5,7 +5,7 @@ But instead of having to configure routes for each state, a route can be defined
 This is done by setting the `route` property on a state, and optionally a reloadOnSearch.
 
 ```javascript
-angular.module('phonecat', ['ui.routing']).
+angular.module('phonecat', ['dotjem.routing']).
   config(['$stateProvider', function($stateProvider) {
   $stateProvider
       .state('phones', { route: '/phones' })
@@ -18,7 +18,7 @@ The same features for defining the route with parameters exists here, so `/phone
 ## Routes in Child States
 
 ```javascript
-angular.module('phonecat', ['ui.routing']).
+angular.module('phonecat', ['dotjem.routing']).
   config(['$stateProvider', function($stateProvider) {
   $stateProvider
       .state('phones', { route: '/phones' })
@@ -30,7 +30,7 @@ angular.module('phonecat', ['ui.routing']).
 The above will be the same as configuring the `$routeProvider` as in the following example:
 
 ```javascript
-angular.module('phonecat', ['ui.routing']).
+angular.module('phonecat', ['dotjem.routing']).
   config(['$routeProvider', function($routeProvider) {
   $routeProvider
       .when('/phones', { state: 'phones' })
@@ -44,7 +44,7 @@ As you may notice, the defined route on child states are concatenated to the par
 If you wish to have a child state activated by a route that doesn't have any relation to any of the routes defined on any of the above states, you need to use the `$routeProvider` directly instead:
 
 ```javascript
-angular.module('phonecat', ['ui.routing']).
+angular.module('phonecat', ['dotjem.routing']).
   config(['$stateProvider', '$routeProvider', function($stateProvider, $routeProvider) {
   $stateProvider
       .state('phones', { route: '/phones' })
