@@ -35,4 +35,4 @@ As we can see here, this allows us to somewhat get closer to the behavior of a r
 
 The reason that it is turned around this way is that by default, we expect that any one state could transition legally to any other state, which would mean that we could end writing thousands of actions to support all possible permutations.
 
-With the `@stateProvider` as it is, we don't have to do that.
+With the `$stateProvider` as it is, we don't have to do that.
