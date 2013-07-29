@@ -10,7 +10,7 @@ In order to use these new features, a new syntax for parameters has to be used, 
 In the example above, we might want the `phoneId` only to match numbers. In order to do so we can use the new syntax with a converter instead.
 
 ```javascript
-angular.module('phonecat', ['ui.routing']).
+angular.module('phonecat', ['dotjem.routing']).
   config(['$routeProvider', function($routeProvider) {
   $routeProvider
       .when('/phones', { state: 'phones' })
@@ -28,7 +28,7 @@ Now if we go to `/phones/fubar` we won't match the route and get redirected to `
 Another pre-registered converter is the `regex` converter, which is short for Regular Expression, since this converter needs a regular expression to match the parameter against, we have to provide that as a parameter to the converter as demonstrated below:
 
 ```javascript
-angular.module('phonecat', ['ui.routing']).
+angular.module('phonecat', ['dotjem.routing']).
   config(['$routeProvider', function($routeProvider) {
   $routeProvider
       .when('/phones', { state: 'phones' })
@@ -44,7 +44,7 @@ Here we say that the `phoneId` must match the regular expression `^ph-[0-9]*$` i
 It is also possible to create your own converters. To do this, use the `convert` function on the `$routeProvider`. Bellow is shown how the to pre-registered converters are added. 
 
 ```javascript
-angular.module('phonecat', ['ui.routing']).
+angular.module('phonecat', ['dotjem.routing']).
   config(['$routeProvider', function($routeProvider) {
   $routeProvider
     .convert('num', function () {
