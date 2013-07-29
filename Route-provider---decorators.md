@@ -5,7 +5,7 @@ This is to avoid running decorators on routes that are just redirects or has alr
 Since decorators is properly a really rare scenario, they are not covered in detail here. Instead lets take a look at how we use a decorator to provide the backwards compatibly for the new `$routeProvider`
 
 ```javascript
-angular.module('ui.routing.legacy', ['ui.routing', 'ng']).config([
+angular.module('dotjem.routing.legacy', ['dotjem.routing', 'ng']).config([
     '$routeProvider',
     function ($routeProvider) {
         $routeProvider.decorate('templateDecorator',
