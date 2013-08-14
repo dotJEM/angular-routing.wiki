@@ -65,17 +65,20 @@ angular.module('phonecat', ['dotjem.routing']).
   $stateProvider
       .state('phones', { 
           views: {
-              'main': { template: 'phones.html', controller: PhonesCtrl },
+              'main': { template: 'phones.html', controller: 'PhonesCtrl' },
               'hint': { template: { html: '@phones' } } 
           }
       })
       .state('tablets', { 
           views: {
-              'main': { template: 'tablets.html', controller: TabletsCtrl },
+              'main': { template: 'tablets.html', controller: 'TabletsCtrl' },
               'hint': { template: { html: '@tablets' } } 
           }
       })
-}]);
+}])
+
+.controller('PhonesCtrl',['$scope', function ($scope) { /*...*/ }])
+.controller('TabletsCtrl',['$scope', function ($scope) { /*...*/ }]);
 ```
 
 Just like we are use to.
