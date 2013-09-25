@@ -1,9 +1,27 @@
-Parameter support has been extended so they now support what is called converters. Converters can provide two things.
+Parameter support has been extended so they now support catch all and converters. Converters can provide two things.
 
 1. Parameters can be validated already, which means that different parameters values can actually target different routes.
 2. Parameters can be converted before they are passed on from the route provider.
 
-In order to use these new features, a new syntax for parameters has to be used, this means that we use curly brackets (`{}`) for parameters that uses anything else than the standard converter, for regular parameters the colon syntax still works (`:`).
+In order to use converters, a new syntax for parameters has to be used, this means that we use curly brackets (`{}`) for parameters that uses anything else than the standard converter, for regular parameters the colon syntax still works (`:`).
+
+## Catch all Parameters
+
+Catch all parameters can be defined for both the old and the new syntax by adding a `*` in front of the name, e.g. `:*paramName`, `{*paramName}`, `{converter:*paramName}` or `{converter(withParam):*paramName}`. When a catch all is defined it will swallow the rest of the URL, and so it should only be used on the last parameter in a route.
+
+It is possible to defined more specific routes before a more general catch all, e.g:
+
+```javascript
+angular.module('phonecat', ['dotjem.routing']).
+  config(['$routeProvider', function($routeProvider) {
+  $routeProvider
+      .when('/phones/{num:phoneId}', { state: 'phones.detail' })
+      .when('/phones/:*url', { state: 'phonesCatchAll' })
+      .when('/:*url', { state: 'catchAll' });
+}]);
+```
+
+Even though the last route would match the same urls as the routes defined above, due to the evaluation order it is possible to have this sort of pattern.
 
 ## Number Converter
 
