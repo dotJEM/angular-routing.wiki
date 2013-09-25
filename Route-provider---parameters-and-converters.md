@@ -61,7 +61,7 @@ angular.module('phonecat', ['dotjem.routing']).
 
 Here we say that the `phoneId` must match the regular expression `^ph-[0-9]*$` in order to activate the route. An alternative to the above is to use: `{regex( { "exp" : "^ph-[0-9]*$", "flags": "i" } ):phoneId}` which allows us to provide flags for the regular expression as well, and in this case make it case-insensitive
 
-## Custom Converters
+# Custom Converters
 
 It is also possible to create your own converters. To do this, use the `convert` function on the `$routeProvider`. Bellow is shown how the to pre-registered converters are added. 
 
