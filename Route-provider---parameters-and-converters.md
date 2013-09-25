@@ -5,7 +5,7 @@ Parameter support has been extended so they now support catch all and converters
 
 In order to use converters, a new syntax for parameters has to be used, this means that we use curly brackets (`{}`) for parameters that uses anything else than the standard converter, for regular parameters the colon syntax still works (`:`).
 
-## Catch all Parameters
+# Catch all Parameters
 
 Catch all parameters can be defined for both the old and the new syntax by adding a `*` in front of the name, e.g. `:*paramName`, `{*paramName}`, `{converter:*paramName}` or `{converter(withParam):*paramName}`. When a catch all is defined it will swallow the rest of the URL, and so it should only be used on the last parameter in a route.
 
@@ -22,6 +22,10 @@ angular.module('phonecat', ['dotjem.routing']).
 ```
 
 Even though the last route would match the same urls as the routes defined above, due to the evaluation order it is possible to have this sort of pattern.
+
+# Build in Converters
+
+Angular-Routing currently have two built-in converters defined, while the regex converter may cover all cases from a matching perspective, it may be useful to add your own converters to simplify the routes.
 
 ## Number Converter
 
