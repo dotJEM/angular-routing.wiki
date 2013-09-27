@@ -21,6 +21,7 @@
  * [[Routes|State Provider - Routes]]
  * [[Transitions|State Provider - Transitions]]
  * [[State Service|State Provider - Service]]
+ * [[State Service|State Provider - Resolve]]
 * [[Transition Provider]]
  * [[Basic Configuration|Transition Provider - Basic Configuration]]
  * [[Stage Handlers|Transition Provider - Stage Handlers]]

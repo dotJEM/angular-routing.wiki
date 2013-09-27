@@ -12,3 +12,4 @@ Below is a list of topics covering parts of the State Provider in detail.
 * [[Routes|State Provider - Routes]]
 * [[Transitions|State Provider - Transitions]]
 * [[State Service|State Provider - Service]]
+* [[State Service|State Provider - Resolve]]
