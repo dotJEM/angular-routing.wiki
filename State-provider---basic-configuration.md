@@ -15,7 +15,7 @@ In it self that is not really useful, but the state it self can have views added
 
 ## Single View
 
-In order to mimic the functionality of the old angular routing, add a single named view and use a single `ui-view` directive with that name to target that view.
+In order to mimic the functionality of the old angular routing, add a single named view and use a single `jem-view` directive with that name to target that view.
 
 ```javascript
 angular.module('phonecat', ['dotjem.routing']).
