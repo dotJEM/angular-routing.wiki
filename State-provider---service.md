@@ -11,7 +11,7 @@ The state service provides a number of methods for accessing states and doing tr
 
 To transition to another state, use `goto`...
 
-* state: either the full name of a state or a state object (e.g. use `lookup` to get that object).
+* expression: either a path, the full name of a state or a state object (e.g. use `lookup` to get the object). Uses [`$state.lookup(path)`](https://github.com/dotJEM/angular-routing/wiki/State-provider---service#lookup) to resolve the targeted state when a path or name is provided.
 * params: (optional) a set of parameters to use for the state.
 
 If the state has an associated route, that route will be activated and the location with change it the address bar of the browser. It is also important that all parameters are defined for such route, however if the previous state defines any of those, they won't need to be redefined.
@@ -81,7 +81,6 @@ Path is inspired by XPath and supports a subset of that syntax.
 
 Using these selectors, the following are examples of paths:
 
-* `state` : Selects `state` from the current node.
 * `/state` : Selects `state` from the root.
 * `./state` : Selects `state` from the current node.
 * `./state/child` : Selects `child` under `state` from the current node.
@@ -94,10 +93,10 @@ Using these selectors, the following are examples of paths:
 
 Note that if there when using `$node()`, it allows for overflow. this means if you are at the last child of a state and selects `$node(1)`, it will select the first child instead.
 
-Finally it is also possible to select states by their full name, however as `state` would also be a valid relative selector, full name selection is only used when the name contains a `.`, this means that if you wish to select the states directly under root by name you will have to use either the syntax above or it's full name with root included:
+Finally it is also possible to select states by their full name:
 
-* `root.state`: Selects `state` under root.
-* `/state` : Selects `state` under root.
+* `state`: Selects `state` under root.
+* `state.child` : Selects `state.child` under root.
 
 Errors will be thrown in cases where the path isn't valid.
 The root state it self can't be selected. (The root state is implicitly defined by the system, when defining `.state('home', {...});`, the state `home` isn't a root state, it is instead a child of root.
@@ -121,7 +120,7 @@ Finally if  `.reload('state.full.name')` is called, views etc. will be reloaded 
 
 To build a url for a particular state, use `url`...
 
-* state: (optional) either the full name of a state or a state object (e.g. use `lookup` to get that object). If state is undefined, the url will be build for the current state.
+* expression: (optional) either a path, the full name of a state or a state object (e.g. use `lookup` to get the object). If state is undefined, the url will be build for the current state. Uses [`$state.lookup(path)`](https://github.com/dotJEM/angular-routing/wiki/State-provider---service#lookup) to resolve the targeted state when a path or name is provided.
 * params: (optional) a set of parameters to use for the state.
 
 If the state defined either by state, or current state does not have an route associated with it, it will throw an error.
