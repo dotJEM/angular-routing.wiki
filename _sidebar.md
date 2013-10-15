@@ -1,11 +1,9 @@
 **[[Home]]**
 
+* [Release Notes](https://github.com/dotJEM/angular-routing/releases)
 * [[FAQ]]
-
 * [API Documentation](http://dotjem.github.io/angular-routing/doc/#/api)
 * [Samples](http://dotjem.github.io/angular-routing/samples/)
-
-* [Release Notes](https://github.com/dotJEM/angular-routing/releases)
 * [[Roadmap]]
 
 ### Providers and Services
