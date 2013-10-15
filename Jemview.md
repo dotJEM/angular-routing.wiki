@@ -1,1 +1,1 @@
-s
+http://dotjem.github.io/angular-routing/doc/#/api/dotjem.routing.directive:jemView
