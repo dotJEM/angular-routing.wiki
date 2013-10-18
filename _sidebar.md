@@ -5,6 +5,7 @@
 * [API Documentation](http://dotjem.github.io/angular-routing/doc/#/api)
 * [Samples](http://dotjem.github.io/angular-routing/samples/)
 * [[Roadmap]]
+* [[UI Router vs Angular Routing]]
 
 ### Providers and Services
 
