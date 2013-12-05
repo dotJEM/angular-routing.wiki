@@ -10,7 +10,7 @@
 
 You can easily have multiple modules adding states, simply add each module with a configuration like so:
 
-```javascript
+```js
 angular.module('app', ['app.about', 'dotjem.routing'])
   .config(['$stateProvider', function (sp) {
       sp.state('home', { /*...*/ });
