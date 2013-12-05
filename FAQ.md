@@ -31,9 +31,9 @@ angular.module('demo.contact', ['dotjem.routing'])
 ```
 Example: http://plnkr.co/edit/nZt57p6dKhMPIoSi1AsJ?p=preview
 
-But what if you wanted to add a `root` route in one module and a child in another?
+But what if you wanted to add a `base` state in one module and a child in another?
 
-In this case we have to think about our dependencies, what people often create is a circular dependency in these cases where `app` depends on `app.about` which then depends on `app` and that is just not possible.
+In this case we have to think about our dependencies, what people often create is a circular dependency in these cases where `demo` depends on `demo.about` which then depends on `demo` and that is just not possible.
 
 So what we have to do is to restructure our app, one fairly simple approach would be to have an `bootstrapper` module at the top.
 
