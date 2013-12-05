@@ -2,7 +2,7 @@
 
 **How To:**
 
-* Configure states in multiple modules
+* [Configure states in multiple modules](https://github.com/dotJEM/angular-routing/wiki/FAQ#how-to-configure-states-in-multiple-modules)
 
 ---
 
