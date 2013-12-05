@@ -14,15 +14,15 @@ You can easily have multiple modules adding states, simply add each module with 
 
 ```javascript
 angular.module('app', ['app.about', 'dotjem.routing'])
-  .config(['$stateProvider', function(sp) {
-    sp.state('home', {...});
-    sp.state('home.child', {...});
+  .config(['$stateProvider', function (sp) {
+      sp.state('home', { /*...*/ });
+      sp.state('home.child', { /*...*/ });
   }]);
 
 angular.module('app.about', ['dotjem.routing'])
-  .config(['$stateProvider', function(sp) {
-    sp.state('about', {...});
-    sp.state('about.child', {...});
+  .config(['$stateProvider', function (sp) {
+      sp.state('about', { /*...*/ });
+      sp.state('about.child', { /*...*/ });
   }]);
 ``` 
 
