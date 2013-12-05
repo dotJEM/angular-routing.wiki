@@ -2,8 +2,6 @@
 
 **How To:**
 
-{:toc}
-
 * Configure states in multiple modules
 
 ---
