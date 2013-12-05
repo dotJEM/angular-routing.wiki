@@ -39,24 +39,29 @@ This approach can be reused on smaller module groups as well, so you could have 
 ```javascript
 // 'app' is merely a boostrapper.
 // We can also add stuff to 'app', but we need to be mindful about dependencies.
-angular.module('app', ['app.base', 'app.home', 'app.about', 'dotjem.routing']);
+angular.module('demo', ['demo.base', 'demo.home', 'demo.about', 'demo.contact', 'dotjem.routing']);
 
-angular.module('app.base', ['dotjem.routing'])
+angular.module('demo.base', ['dotjem.routing'])
   .config(['$stateProvider', function(sp) {
     sp.state('base', {...});
   }]);
 
-angular.module('app.home', ['app.base', 'dotjem.routing'])
-  .config(['$stateProvider', function(sp) {
-    sp.state('base.home', {...});
+angular.module('demo.home', ['dotjem.routing'])
+  .config(['$stateProvider', function (sp) {
+      sp.state('base.home', { /*...*/ });
   }]);
 
-angular.module('app.about', ['app.base', 'dotjem.routing'])
-  .config(['$stateProvider', function(sp) {
-    sp.state('base.about', {...});
+angular.module('demo.about', ['dotjem.routing'])
+  .config(['$stateProvider', function (sp) {
+      sp.state('base.about', { /*...*/ });
+  }]);
+
+angular.module('demo.contact', ['dotjem.routing'])
+  .config(['$stateProvider', function (sp) {
+      sp.state('base.contact', { /*...*/ });
   }]);
 ```
-
+Example: http://plnkr.co/edit/wqixnguAMWi9sVGr8I0T?p=preview
 
 
 
