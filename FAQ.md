@@ -9,7 +9,10 @@
 You can easily have multiple modules adding states, simply add each module with a configuration like so:
 
 ```javascript
-angular.module('demo', ['demo.home', 'demo.about', 'demo.contact', 'dotjem.routing']);
+angular.module('demo', ['demo.home', 
+                        'demo.about', 
+                        'demo.contact', 
+                        'dotjem.routing']);
 
 angular.module('demo.home', ['dotjem.routing'])
   .config(['$stateProvider', function (sp) {
@@ -37,9 +40,13 @@ So what we have to do is to restructure our app, one fairly simple approach woul
 This approach can be reused on smaller module groups as well, so you could have multiple `bootstrappers`. Obviously the main `bootstrapper` should have your application name, so you end up with something like:
 
 ```javascript
-// 'app' is merely a boostrapper.
+// 'demo' is merely a boostrapper.
 // We can also add stuff to 'app', but we need to be mindful about dependencies.
-angular.module('demo', ['demo.base', 'demo.home', 'demo.about', 'demo.contact', 'dotjem.routing']);
+angular.module('demo', ['demo.base'
+                        'demo.home', 
+                        'demo.about', 
+                        'demo.contact', 
+                        'dotjem.routing']);
 
 angular.module('demo.base', ['dotjem.routing'])
   .config(['$stateProvider', function(sp) {
