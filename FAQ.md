@@ -23,9 +23,6 @@ angular.module('app.about', ['dotjem.routing'])
       sp.state('about.child', { /*...*/ });
   }]);
 ```
-```js
-
-``` 
 
 But what if you wanted to add a `root` route in one module and a child in another?
 
@@ -54,7 +51,8 @@ angular.module('app.about', ['app.base', 'dotjem.routing'])
   .config(['$stateProvider', function(sp) {
     sp.state('base.about', {...});
   }]);
-``` 
+```
+
 
 
 
