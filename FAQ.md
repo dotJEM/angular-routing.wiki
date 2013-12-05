@@ -11,15 +11,6 @@
 You can easily have multiple modules adding states, simply add each module with a configuration like so:
 
 ```javascript
-angular.module('phonecat', ['dotjem.routing']).
-  config(['$routeProvider', function($routeProvider) {
-  $routeProvider
-      .when('/phones', { /*.. Parameters for the route ..*/ })
-      .when('/phones/:phoneId', { /*.. Parameters for the route ..*/ })
-      .otherwise( { redirectTo: '/phones' } );
-}]);
-```
-```js
 angular.module('app', ['app.about', 'dotjem.routing'])
   .config(['$stateProvider', function (sp) {
       sp.state('home', { /*...*/ });
@@ -31,6 +22,9 @@ angular.module('app.about', ['dotjem.routing'])
       sp.state('about', { /*...*/ });
       sp.state('about.child', { /*...*/ });
   }]);
+```
+```js
+
 ``` 
 
 But what if you wanted to add a `root` route in one module and a child in another?
