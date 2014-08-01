@@ -101,7 +101,7 @@ Which would overwrite the standard behavior in this case, and if we come from a 
 
 ## Sticky Views
 
-When defining views in states, it is possible to provide a sticky flag which provides better control over weather a view is updated or not.
+When defining views in states, it is possible to provide a sticky flag which provides better control over whether a view is updated or not.
 
 ```javascript
 angular.module('phonecat', ['dotjem.routing']).
@@ -134,4 +134,4 @@ As shown in the example, within states, a sticky flag can be defined in three wa
 
 In all cases the sticky flag will be provided to the view which will determine what to do. The state provider will then call the view service with: `$view.setOrUpdate(viewname, template, controller, sticky)`.
 
-If a view is made sticky, then it's sticky flag is compared to the previous update for the view, if the sticky flags match, the view is not reloaded, instead it will call the `refresh` function if defined on the view scope, otherwise it will raise an `$refresh` event.
+If a view is made sticky, then its sticky flag is compared to the previous update for the view, if the sticky flags match, the view is not reloaded, instead it will call the `refresh` function if defined on the view scope, otherwise it will raise an `$refresh` event.
