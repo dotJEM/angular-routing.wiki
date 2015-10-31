@@ -1,4 +1,4 @@
-Some of these are probably more subjevtive that objective, but I will try to be as fair to UI Router as I can.
+Some of these are probably more subjective that objective, but I will try to be as fair to UI Router as I can.
 
 # Angular Routing Advantages
 
