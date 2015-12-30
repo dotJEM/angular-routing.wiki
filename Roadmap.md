@@ -12,7 +12,7 @@ Full control over transitions and their effect. Currently the `$state` service h
 
 Instead the `$stateTransition` service will take over the responsibility to "execute" the transition, while specific steps will be moved out entirely, leaving them be renamed to just `$transition` and it will hold a defined set of "functions" that will be applied when transitioning. This should allow for inserting custom behavior directly into the state engine.
 
-Finally, the aim will be to provide a angular 2.x and 1.x compatible version.
+Finally, the aim will be to provide a angular 2.x and 1.x compatible version. This will most likely require different bower packages, but internally the same functionality would hopefully be available.
 
 v1.0 is still not expected to be completed any time soon.
 
