@@ -26,6 +26,6 @@ I will try to give an overview over things that are different yet provide the sa
 
 | UI Router                 | Angular Routing            | Comments |
 | ------------------------- | -------------------------- | -------- |
-| &lt;div ui-view="name" /> | &lt;div jem-view="name" /> | View names are enforced for Angular Routing |
-| &lt;a ui-sref="state({ id: contact.id })" /> | &lt;div sref="'state'" params="{ id: contact.id }" /> | View names are enforced for Angular Routing |
+| &lt;div ui-view="name" /> | &lt;div dx-view="name" /> | View names are enforced for Angular Routing |
+| &lt;a ui-sref="state({ id: contact.id })" /> | &lt;div sref="'state'" params="{ id: contact.id }" /> |  |
 
